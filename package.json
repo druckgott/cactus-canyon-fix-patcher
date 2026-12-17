@@ -3,7 +3,7 @@
   "productName": "Cactus Canyon Fix Patcher",
   "desktopName": "cactus-canyon-fix-patcher.desktop",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Turns the official Cactus Canyon 1.1.7 installer card into the fix card FX1 and writes it to an SD card",
   "author": "druckgott",
   "type": "module",

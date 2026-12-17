@@ -22,6 +22,12 @@ Everything else stays the same: rules, scores, settings, audits, high scores, gr
 
 The app also makes the unchanged **original 1.1.7** card (the way back), a **rescue card** for an update that was cut off by a power cut, and FX1 as a rescue card.
 
+## 🎰 Tested on a real machine
+
+FX1 was written to a microSD card with this app on Windows and installed on a real Cactus Canyon Remake. The service menu shows SOFTWARE VERSION 1.1.7 SALOON and BUILD DATE UNOFFIC FX1, and the machine runs as usual.
+
+![Service menu INFO on a real machine with FX1](docs/screenshots/machine-info.jpg)
+
 ## 📥 Download and install
 
 Get the newest version from [Releases](https://github.com/druckgott/cactus-canyon-fix-patcher/releases).
@@ -67,7 +73,7 @@ FX1 changes 36 bytes in a copy of the image, the rescue change 1 more byte. Befo
 | `0x21198998` | `Oct 21 2026` | `UNOFFIC FX1` | Unofficial mark |
 | `0x0929A322` | `69` | `58` | Rescue change (rescue cards only) |
 
-Tested on a test bench (BeagleBone with the real installer), not yet in a real machine.
+FX1 is tested on a real machine; all cards are tested on a test bench (BeagleBone with the real installer).
 
 ## 🔒 Your data
 
