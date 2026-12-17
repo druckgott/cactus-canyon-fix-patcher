@@ -1,0 +1,43 @@
+# macOS
+.DS_Store
+._*
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*~
+
+# Logs
+*.log
+
+# Secrets: they belong in the password manager
+*.pem
+*.key
+secrets.json
+
+# Claude Code: settings, project skills and status line data stay local
+.claude/
+.statistic_claude/
+
+# Control screenshots, regenerated any time
+tools/shots/
+
+# Third-party templates (list in context/references/README.md)
+context/references/*
+!context/references/README.md
+
+# Original data never goes into the repo: installer images, zips, pin, FRAM copies
+*.img
+*.zip
+*.bin
+*.7z
+
+# Project type: build output, dependencies
+node_modules/
+dist/
+release/

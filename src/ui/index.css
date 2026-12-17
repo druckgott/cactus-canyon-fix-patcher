@@ -1,0 +1,328 @@
+@import "tailwindcss";
+@import "@heroui/styles";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Two themes (ADR 0009): desert day and saloon night. Outside HeroUI's layer, so they win over its defaults. */
+[data-theme="desert"] {
+  color-scheme: light;
+  --background: oklch(0.95 0.025 75);
+  --foreground: oklch(0.28 0.04 45);
+  --surface: oklch(0.985 0.012 85);
+  --surface-secondary: oklch(0.92 0.03 70);
+  --surface-tertiary: oklch(0.89 0.035 70);
+  --overlay: oklch(0.985 0.012 85);
+  --muted: oklch(0.5 0.04 50);
+  --accent: oklch(0.6 0.17 45);
+  --accent-foreground: oklch(0.99 0.01 85);
+  --success: oklch(0.55 0.12 160);
+  --warning: oklch(0.78 0.15 80);
+  --danger: oklch(0.52 0.2 28);
+  --danger-foreground: oklch(0.99 0 0);
+  --default: oklch(0.9 0.03 70);
+  --default-foreground: var(--foreground);
+  --field-background: oklch(0.99 0.008 85);
+  --field-foreground: var(--foreground);
+  --border: oklch(0.82 0.04 65);
+  --separator: oklch(0.86 0.03 65);
+  --focus: var(--accent);
+  --side: oklch(0.36 0.06 45);
+  --side-fg: oklch(0.93 0.03 80);
+  --select: oklch(0.55 0.15 150);
+  --t-fx1: #73260a;
+  --t-orig: #1a4269;
+  --t-rescue: #8a1c1c;
+  --t-combo: #4a217a;
+  --t-mark: #8c5a08;
+  --radius: 0.4rem;
+}
+[data-theme="saloon"] {
+  color-scheme: dark;
+  --background: oklch(0.22 0.06 290);
+  --foreground: oklch(0.93 0.03 80);
+  --surface: oklch(0.27 0.06 288);
+  --surface-secondary: oklch(0.32 0.07 288);
+  --surface-tertiary: oklch(0.36 0.07 288);
+  --overlay: oklch(0.29 0.06 288);
+  --muted: oklch(0.76 0.04 290);
+  --accent: oklch(0.72 0.16 55);
+  --accent-foreground: oklch(0.2 0.03 40);
+  --success: oklch(0.78 0.13 165);
+  --warning: oklch(0.82 0.14 85);
+  --danger: oklch(0.66 0.19 28);
+  --danger-foreground: oklch(0.99 0 0);
+  --default: oklch(0.34 0.06 288);
+  --default-foreground: var(--foreground);
+  --field-background: oklch(0.3 0.06 288);
+  --field-foreground: var(--foreground);
+  --border: oklch(0.42 0.07 290);
+  --separator: oklch(0.38 0.07 290);
+  --focus: var(--accent);
+  --side: oklch(0.17 0.04 290);
+  --side-fg: oklch(0.88 0.04 80);
+  --select: oklch(0.84 0.15 150);
+  --t-fx1: #d9733f;
+  --t-orig: #6fa3dc;
+  --t-rescue: #e0625b;
+  --t-combo: #b08ae6;
+  --t-mark: #e0b04a;
+  --radius: 0.4rem;
+}
+:root {
+  --lcd-bg: oklch(0.2 0.045 250);
+  --lcd-mint: oklch(0.88 0.1 175);
+  --lcd-blue: oklch(0.62 0.17 255);
+  --lcd-green: oklch(0.85 0.19 145);
+  --amber: oklch(0.76 0.17 60);
+  --amber-off: oklch(0.17 0.02 40);
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: "Inter Variable", system-ui, sans-serif;
+}
+.western {
+  font-family: Rye, serif;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+/* Sidebar: wood planks */
+.wood {
+  color: var(--side-fg);
+  background:
+    repeating-linear-gradient(90deg, transparent 0 7px, oklch(0 0 0 / 0.03) 7px 8px),
+    repeating-linear-gradient(0deg, var(--side) 0 34px, color-mix(in oklch, var(--side) 94%, black) 34px 35px);
+}
+.brand {
+  font-family: Rye, serif;
+  line-height: 1.12;
+  background: linear-gradient(180deg, oklch(0.96 0.13 100) 0%, oklch(0.74 0.18 60) 45%, oklch(0.58 0.2 35) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 0.4px oklch(0.22 0.05 40);
+  filter: drop-shadow(1px 1.5px 0 oklch(0.15 0.03 40));
+}
+.nav-on {
+  background: linear-gradient(180deg, #ffd66b, #d4a017);
+  color: #2b1708;
+  font-weight: 600;
+  box-shadow: 0 2px 0 #6b3f1d;
+}
+
+/* Steps as sheriff stars: done silver, current orange */
+.star {
+  width: 1.9rem;
+  height: 1.9rem;
+  display: grid;
+  place-items: center;
+  padding-top: 0.15rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  background: var(--border);
+  color: var(--foreground);
+}
+.step-done .star {
+  background: linear-gradient(145deg, oklch(0.97 0 0), oklch(0.72 0.01 250) 55%, oklch(0.88 0 0));
+  color: oklch(0.3 0.02 250);
+}
+.step-now .star {
+  background: linear-gradient(180deg, oklch(0.85 0.16 85), var(--accent));
+  color: var(--accent-foreground);
+}
+.step + .step::before {
+  content: "";
+  width: 1.6rem;
+  border-top: 2px dashed var(--border);
+  margin-right: 0.4rem;
+}
+
+/* Target cards: pinned notes in their theme colour */
+.t-fx1 { --t: var(--t-fx1); }
+.t-orig { --t: var(--t-orig); }
+.t-rescue { --t: var(--t-rescue); }
+.t-combo { --t: var(--t-combo); }
+.t-mark { --t: var(--t-mark); }
+.note {
+  position: relative;
+  border: 2px solid var(--t);
+  border-radius: 0.25rem;
+  padding: 1.3rem 1rem 0.9rem;
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+  background: color-mix(in oklch, var(--t) 8%, var(--surface));
+  background-image: radial-gradient(oklch(0 0 0 / 0.035) 1px, transparent 1px);
+  background-size: 5px 5px;
+  box-shadow: 0 3px 8px oklch(0 0 0 / 0.18);
+  rotate: -0.4deg;
+}
+.note:nth-child(even) { rotate: 0.5deg; }
+.note::before {
+  content: "";
+  position: absolute;
+  top: 0.35rem;
+  left: 50%;
+  translate: -50% 0;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, oklch(0.95 0 0), oklch(0.55 0.01 250) 70%);
+  box-shadow: 0 1px 2px oklch(0 0 0 / 0.5);
+}
+.note[aria-checked="true"] { outline: 2px solid var(--select); outline-offset: 4px; }
+.note:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
+.note:disabled { cursor: not-allowed; }
+.plaque {
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 50%;
+  background: var(--t);
+  color: color-mix(in oklch, var(--t) 8%, white);
+  display: inline-grid;
+  place-items: center;
+  font-size: 0.85rem;
+  margin-right: 0.45rem;
+  vertical-align: middle;
+  box-shadow: inset 0 0 0 2px color-mix(in oklch, var(--t) 60%, white);
+}
+.stamp {
+  position: absolute;
+  top: 0.6rem;
+  right: -0.3rem;
+  transform: rotate(8deg);
+  border: 2px solid var(--danger);
+  color: var(--danger);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  padding: 0.1rem 0.4rem;
+  border-radius: 0.2rem;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+/* Displays: bezel, amber dot matrix, installer LCD */
+.bezel {
+  background: oklch(0.2 0.005 250);
+  border-radius: 0.7rem;
+  padding: 0.7rem;
+  box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.08), 0 3px 10px oklch(0 0 0 / 0.25);
+}
+.screen {
+  border-radius: 0.6rem;
+  padding: 1rem 1.4rem;
+  box-shadow: inset 0 0 22px oklch(0 0 0 / 0.65);
+}
+.dots {
+  -webkit-mask: radial-gradient(circle, black 55%, transparent 62%) 0 0 / 4px 4px;
+  mask: radial-gradient(circle, black 55%, transparent 62%) 0 0 / 4px 4px;
+}
+.amber { background: var(--amber-off); font-family: DotGothic16, monospace; color: var(--amber); }
+.amber .txt { font-size: 1.5rem; letter-spacing: 0.12em; text-shadow: 0 0 6px var(--amber); }
+.amber .sub { font-size: 1.05rem; letter-spacing: 0.1em; opacity: 0.85; margin-top: 0.2rem; }
+.fuse {
+  height: 0.55rem;
+  border-radius: 99px;
+  background: repeating-linear-gradient(90deg, oklch(0.4 0.03 50) 0 6px, transparent 6px 9px);
+  position: relative;
+  margin-top: 0.8rem;
+}
+.fuse i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--accent), var(--warning));
+}
+.fuse i::after {
+  content: "";
+  position: absolute;
+  right: -0.45rem;
+  top: 50%;
+  width: 0.9rem;
+  height: 0.9rem;
+  translate: 0 -50%;
+  border-radius: 50%;
+  background: radial-gradient(circle, white 0 20%, var(--warning) 40%, transparent 70%);
+  animation: spark 0.25s infinite alternate;
+}
+@keyframes spark {
+  to { scale: 1.35; opacity: 0.7; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fuse i::after { animation: none; }
+}
+.lcd { background: var(--lcd-bg); font-family: DotGothic16, monospace; text-align: center; color: var(--lcd-mint); letter-spacing: 0.08em; }
+.lcd .bar { width: 55%; height: 0.9rem; margin: 0.5rem auto; background: var(--lcd-blue); position: relative; }
+.lcd .bar::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 60%; background: var(--lcd-green); }
+
+/* Red confirmation like terms and conditions (FR-23) */
+.gate { border: 2px solid var(--danger); border-radius: var(--radius); background: color-mix(in oklch, var(--danger) 9%, var(--surface)); }
+.terms { max-height: 11rem; overflow: auto; background: var(--surface); border: 1px solid color-mix(in oklch, var(--danger) 40%, var(--border)); border-radius: var(--radius); }
+/* One block per fix (FR-25) */
+.fix { border: 1px solid var(--border); border-left: 4px solid var(--t); border-radius: var(--radius); background: var(--surface); }
+.fix summary { cursor: pointer; list-style: none; }
+.fix summary::-webkit-details-marker { display: none; }
+.fix summary::after { content: "▸"; margin-left: auto; color: var(--muted); transition: rotate 0.15s; }
+.fix[open] summary::after { rotate: 90deg; }
+.fix .plaque { width: 1.5rem; height: 1.5rem; font-size: 0.75rem; color: white; flex: none; }
+.fix dt { font-weight: 600; color: var(--t); }
+
+/* The desert behind every page (ADR 0009, addendum): own drawing, colours per theme */
+[data-theme="desert"] .scene {
+  --scene-sky1: oklch(0.86 0.07 230); --scene-sky2: oklch(0.95 0.05 85); --scene-mesa: oklch(0.72 0.09 45); --scene-mesa2: oklch(0.8 0.07 55);
+  --scene-cactus: oklch(0.5 0.09 150); --scene-rail: oklch(0.42 0.03 50); --scene-sleeper: oklch(0.55 0.06 50);
+  --scene-iron: oklch(0.3 0.02 40); --scene-brass: oklch(0.74 0.14 80); --scene-car: oklch(0.45 0.13 30); --scene-smoke: oklch(0.97 0.005 80);
+  --scene-weed: oklch(0.55 0.07 65); --scene-window: oklch(0.85 0.05 85);
+}
+[data-theme="saloon"] .scene {
+  --scene-sky1: oklch(0.16 0.06 285); --scene-sky2: oklch(0.3 0.09 300); --scene-mesa: oklch(0.22 0.05 290); --scene-mesa2: oklch(0.27 0.06 292);
+  --scene-cactus: oklch(0.2 0.04 200); --scene-rail: oklch(0.55 0.03 280); --scene-sleeper: oklch(0.32 0.04 290);
+  --scene-iron: oklch(0.12 0.02 290); --scene-brass: oklch(0.78 0.14 80); --scene-car: oklch(0.32 0.1 20); --scene-smoke: oklch(0.7 0.02 290);
+  --scene-weed: oklch(0.45 0.05 70); --scene-window: oklch(0.85 0.16 80);
+}
+/* the sand; the bar at the bottom of a page stands on it */
+[data-theme="desert"] { --scene-ground: oklch(0.84 0.07 75); }
+[data-theme="saloon"] { --scene-ground: oklch(0.25 0.04 290); }
+[data-theme="desert"] .scene-night, [data-theme="saloon"] .scene-day { display: none; }
+.scene-star { animation: scene-twinkle 3s ease-in-out infinite; }
+@keyframes scene-twinkle { 50% { opacity: 0.25; } }
+.scene-train { transition: transform 0.45s linear; }
+.scene-wheel, .scene-puff, .scene-spin { transform-box: fill-box; transform-origin: center; }
+.scene-running .scene-wheel { animation: scene-spin 0.5s linear infinite; }
+@keyframes scene-spin { to { transform: rotate(360deg); } }
+.scene-puff { animation: scene-puff 2.6s ease-out forwards; }
+.scene-puff-big { animation-duration: 3.2s; }
+@keyframes scene-puff { from { opacity: 0.9; } to { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(var(--s)); } }
+.scene-weed { animation: scene-roll 18s linear infinite; }
+.scene-running .scene-weed, .scene-done .scene-weed { display: none; }
+.scene-spin { animation: scene-spin 1.1s linear infinite; }
+.scene-hop { animation: scene-hop 0.55s ease-in-out infinite alternate; }
+@keyframes scene-roll { 0% { transform: translateX(-40px); } 45%, 100% { transform: translateX(calc(var(--w) * 1px + 40px)); } }
+@keyframes scene-hop { to { transform: translateY(-7px); } }
+.scene-lamp-r, .scene-lamp-g { fill: oklch(0.25 0.01 40); }
+.scene-done .scene-lamp-g { fill: oklch(0.85 0.2 145); filter: drop-shadow(0 0 4px oklch(0.85 0.2 145)); }
+.scene-error .scene-lamp-r { fill: oklch(0.65 0.24 28); filter: drop-shadow(0 0 5px oklch(0.65 0.24 28)); animation: scene-blink 1s steps(1) infinite; }
+@keyframes scene-blink { 50% { opacity: 0.35; } }
+.scene-beam { opacity: 0.35; }
+/* on an error the engine leaves the rail, tender and car are dragged along */
+.scene-car, .scene-tender, .scene-loco { transform-box: fill-box; transform-origin: 100% 100%; transition: transform 0.45s cubic-bezier(0.3, 1.5, 0.5, 1); }
+.scene-error .scene-loco { transform: translate(14px, 9px) rotate(28deg); }
+.scene-error .scene-tender { transform: translate(6px, 4px) rotate(11deg); transition-delay: 0.08s; }
+.scene-error .scene-car { transform: translate(2px, 1px) rotate(-6deg); transition-delay: 0.16s; }
+.scene-error .scene-beam { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .scene *, .scene-train { animation: none !important; transition: none !important; }
+  .scene-weed { display: none; }
+}
+
+/* a bar at the bottom of a page: background to the right edge of the window, buttons at the edge of the 72rem content */
+.page-bar {
+  max-width: none !important;
+  margin-right: -1.75rem;
+  padding-right: max(1.75rem, calc(100cqw - 72rem + 1.75rem));
+}
